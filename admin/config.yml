@@ -1,0 +1,68 @@
+backend:
+  name: github
+  repo: jojoscheng/jpweddingsite
+  branch: main
+  commit_messages:
+    update: "Update {{collection}} “{{slug}}” from the website editor"
+
+site_url: https://jojoscheng.github.io/jpweddingsite/
+display_url: https://jojoscheng.github.io/jpweddingsite/
+media_folder: images
+public_folder: images
+
+collections:
+  - name: pages
+    label: Website pages
+    files:
+      - name: home
+        label: Home page
+        file: content/home.json
+        fields:
+          - { name: couple, label: Couple names, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: intro, label: Welcome message, widget: text }
+          - { name: photo, label: Photo, widget: image, required: false }
+
+      - &wedding
+        name: chinese
+        label: Chinese wedding
+        file: content/chinese.json
+        fields:
+          - { name: title, label: Page title, widget: string }
+          - { name: emoji, label: Emoji, widget: string, required: false }
+          - { name: date, label: Date, widget: string, hint: "Written the way guests should read it, e.g. Saturday, October 30, 2027" }
+          - { name: place, label: City, widget: string }
+          - { name: venue, label: Venue name, widget: string }
+          - { name: address, label: Venue address, widget: text }
+          - { name: photo, label: Photo, widget: image, required: false }
+          - name: schedule
+            label: Schedule
+            widget: list
+            required: false
+            fields:
+              - { name: time, label: Time, widget: string }
+              - { name: event, label: What's happening, widget: string }
+              - { name: details, label: Details, widget: string, required: false }
+          - { name: travel, label: Travel and getting there, widget: text }
+          - name: hotels
+            label: Where to stay
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Hotel name, widget: string }
+              - { name: link, label: Booking link, widget: string, required: false }
+              - { name: notes, label: Notes, widget: string, required: false }
+          - { name: rsvp_link, label: RSVP form link, widget: string, required: false, hint: "Paste a Google Form link. Don't put guest names here, this site is public." }
+          - { name: rsvp_note, label: RSVP note, widget: text, required: false }
+          - name: faqs
+            label: FAQs
+            widget: list
+            required: false
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
+
+      - <<: *wedding
+        name: irish
+        label: Irish wedding
+        file: content/irish.json

@@ -6,21 +6,22 @@
 <title>Jojo &amp; Peter</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home">
 <header>
-  <h1>Jojo &amp; Peter</h1>
-  <p>Two celebrations, one love story</p>
+  <h1 data-couple>Jojo &amp; Peter</h1>
+  <p data-tagline>Two celebrations, one love story</p>
 </header>
 <nav><a href="index.html">Home</a><a href="chinese-wedding.html">Chinese Wedding</a><a href="irish-wedding.html">Irish Wedding</a></nav>
 <main>
-  <p>We're so happy to celebrate with you, twice! Find the details for each wedding below.</p>
+  <div data-photo></div>
+  <p data-intro>We're so happy to celebrate with you, twice! Find the details for each wedding below.</p>
   <div class="cards">
-    <section class="card">
+    <section class="card" data-card="chinese">
       <h2>🧧 Chinese Wedding</h2>
       <p><strong>Saturday, October 30, 2027</strong><br>East Buffet, Flushing, New York</p>
       <a class="btn" href="chinese-wedding.html">Details</a>
     </section>
-    <section class="card irish">
+    <section class="card irish" data-card="irish">
       <h2>🍀 Irish Wedding</h2>
       <p><strong>Saturday, July 22, 2028</strong><br>Castlemartyr Resort, Cork, Ireland</p>
       <a class="btn" href="irish-wedding.html">Details</a>
@@ -28,5 +29,6 @@
   </div>
 </main>
 <footer>Made with love</footer>
+<script src="site.js"></script>
 </body>
 </html>

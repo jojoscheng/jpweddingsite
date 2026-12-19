@@ -18,3 +18,10 @@ dl dt { font-weight:bold; margin-top:1rem; }
 dl dd { margin:0; }
 .todo { color:#888; font-style:italic; }
 footer { text-align:center; padding:2rem; font-size:.85rem; color:#777; }
+.hero { width:100%; border-radius:12px; margin-bottom:1.5rem; display:block; }
+.schedule { list-style:none; padding:0; }
+.schedule li { margin:.4rem 0; }
+.muted { color:#777; font-size:.9rem; }
+details { background:#fff; border-radius:8px; padding:.6rem 1rem; margin:.5rem 0; }
+summary { cursor:pointer; font-weight:bold; }
+body.irish .btn { background:var(--green); }
