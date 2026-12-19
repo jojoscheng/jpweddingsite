@@ -7,7 +7,7 @@
     return e;
   }
   function safeUrl(u) {
-    return /^(https?:|mailto:|\/|images\/)/i.test(u || '') ? u : '';
+    return /^(https?:|mailto:|blob:|\/|images\/)/i.test(u || '') ? u : '';
   }
   function multiline(parent, text) {
     String(text || '').split(/\n/).forEach(function (line, i) {
@@ -18,8 +18,8 @@
   function load(name) {
     return fetch('content/' + name + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); });
   }
-  function setText(sel, text) {
-    document.querySelectorAll(sel).forEach(function (n) { n.textContent = text || ''; });
+  function setText(root, sel, text) {
+    root.querySelectorAll(sel).forEach(function (n) { n.textContent = text || ''; });
   }
   function photo(target, src, alt) {
     if (!target) return;
@@ -38,15 +38,15 @@
     dl.appendChild(dd);
   }
 
-  function renderHome(home, chinese, irish) {
-    setText('[data-couple]', home.couple);
-    document.title = home.couple || document.title;
-    setText('[data-tagline]', home.tagline);
-    var intro = document.querySelector('[data-intro]');
+  function renderHome(root, home, chinese, irish) {
+    setText(root, '[data-couple]', home.couple);
+    if (root === document) document.title = home.couple || document.title;
+    setText(root, '[data-tagline]', home.tagline);
+    var intro = root.querySelector('[data-intro]');
     if (intro) { intro.textContent = ''; multiline(intro, home.intro); }
-    photo(document.querySelector('[data-photo]'), home.photo, home.couple);
+    photo(root.querySelector('[data-photo]'), home.photo, home.couple);
     [['chinese', chinese], ['irish', irish]].forEach(function (pair) {
-      var card = document.querySelector('[data-card="' + pair[0] + '"]');
+      var card = root.querySelector('[data-card="' + pair[0] + '"]');
       if (!card) return;
       var w = pair[1];
       card.querySelector('h2').textContent = (w.emoji ? w.emoji + ' ' : '') + w.title;
@@ -58,12 +58,12 @@
     });
   }
 
-  function renderWedding(w, home) {
-    document.title = w.title + ' · ' + w.date;
-    setText('[data-title]', (w.emoji ? w.emoji + ' ' : '') + w.title);
-    setText('[data-subtitle]', w.date + ' · ' + w.place);
-    photo(document.querySelector('[data-photo]'), w.photo, w.title);
-    var dl = document.querySelector('[data-details]');
+  function renderWedding(root, w, home) {
+    if (root === document) document.title = w.title + ' · ' + w.date;
+    setText(root, '[data-title]', (w.emoji ? w.emoji + ' ' : '') + w.title);
+    setText(root, '[data-subtitle]', w.date + ' · ' + w.place);
+    photo(root.querySelector('[data-photo]'), w.photo, w.title);
+    var dl = root.querySelector('[data-details]');
     dl.textContent = '';
     section(dl, 'Venue', function (dd) {
       dd.appendChild(el('strong', null, w.venue));
@@ -118,13 +118,15 @@
         });
       });
     }
-    setText('[data-couple-footer]', home.couple);
+    setText(root, '[data-couple-footer]', home.couple);
   }
 
+  window.WeddingSite = { renderHome: renderHome, renderWedding: renderWedding };
   var page = document.body.getAttribute('data-page');
+  if (!page) return;
   var want = page === 'home' ? ['home', 'chinese', 'irish'] : ['home', page];
   Promise.all(want.map(load)).then(function (d) {
-    if (page === 'home') renderHome(d[0], d[1], d[2]);
-    else renderWedding(d[1], d[0]);
+    if (page === 'home') renderHome(document, d[0], d[1], d[2]);
+    else renderWedding(document, d[1], d[0]);
   }).catch(function (e) { console.error('Could not load site content', e); });
 })();
